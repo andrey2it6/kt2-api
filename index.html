@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Работа с локальным хранилищем</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    
+    <div class="container">
+        <header>
+            <h1>Управление локальным хранилищем</h1>
+            <p>Приложение для работы с localStorage и sessionStorage</p>
+        </header>
+
+        <main>
+         
+            <section class="storage-selector">
+                <h2>Выбор хранилища</h2>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="storage" value="localStorage" checked>
+                        Local Storage
+                    </label>
+                    <label>
+                        <input type="radio" name="storage" value="sessionStorage">
+                        Session Storage
+                    </label>
+                </div>
+                <button onclick="getStorage()" class="btn btn-primary">Выбрать хранилище</button>
+            </section>
+
+           
+            <section class="add-item">
+                <h2>Добавить новую запись</h2>
+                <div class="form-group">
+                    <label for="itemKey">Ключ:</label>
+                    <input type="text" id="itemKey" placeholder="Введите ключ">
+                </div>
+                <div class="form-group">
+                    <label for="itemValue">Значение:</label>
+                    <input type="text" id="itemValue" placeholder="Введите значение">
+                </div>
+                <button onclick="saveItem()" class="btn btn-success">Сохранить</button>
+            </section>
+
+            
+            <section class="data-table">
+                <div class="table-header">
+                    <h2>Содержимое хранилища</h2>
+                    <button onclick="clearStorage()" class="btn btn-danger">Очистить хранилище</button>
+                </div>
+                
+                <table id="storageTable">
+                    <thead>
+                        <tr>
+                            <th>Ключ</th>
+                            <th>Значение</th>
+                            <th>Удалить</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Igor Silin. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
